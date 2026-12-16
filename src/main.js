@@ -1,17 +1,6 @@
-import Purecss    from 'purecss'
-import Vue        from 'vue'
-import { Fabric } from 'vue-fabric'
-import vSuggest   from 'v-suggest'
-
+import { createApp } from 'vue'
+import 'purecss/build/pure-min.css'
+import './style.css'
 import App from './App.vue'
 
-import 'vue-fabric/dist/vue-fabric.min.css'
-
-Vue.config.productionTip = false
-Vue.use(Fabric)
-Vue.use(vSuggest)
-
-new Vue({
-  render: h => h(App),
-  components: {App, Purecss},
-}).$mount('#app')
+createApp(App).mount('#app')
