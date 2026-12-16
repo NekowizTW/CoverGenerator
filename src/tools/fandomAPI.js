@@ -1,24 +1,22 @@
-// import CryptoJS from 'crypto-js'
-import fetch    from 'node-fetch'
+const CDN_URL = 'https://nekowiztw.github.io/wikidata-sync/cards/'
 
-let urlBase = 'https://nekowiztw.github.io/cardFinder/json/cardData.json'
+const fetchJSON = (url) => fetch(url, { cache: 'no-cache' }).then((res) => {
+    if (!res.ok) throw new Error(`${url}: HTTP ${res.status}`)
+    return res.json()
+})
 
 export default {
-    fetchList() {
-        return fetch(urlBase)
-            .then(res => res.json())
-            .then(json => {
-                let list = []
-                json.card.forEach(card => {
-                    if (card.name.length === 0) return
-                    list.push({
-                        id: parseInt(card.id),
-                        text: card.id + ' - ' + card.name,
-                        value: card.small_filename
-                    })
-                })
-                return list
-            })
-    }
+    async fetchList() {
+        const { prefix, count } = await fetchJSON(`${CDN_URL}cardData.json`)
+        const chunks = await Promise.all(
+            [...Array(count)].map((__, idx) => fetchJSON(`${CDN_URL}${prefix}${idx}.json`)),
+        )
+        return chunks.flat()
+            .filter((card) => card.name && card.small_filename)
+            .map((card) => ({
+                id: card.id,
+                text: `${card.id} - ${card.name}`,
+                value: card.small_filename,
+            }))
+    },
 }
-
