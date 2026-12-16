@@ -1,29 +1,25 @@
-# covergenerator
+# 黑貓封面生產器
 
-## Project setup
-```
+產生《問答RPG 魔法使與黑貓維茲》的 Facebook 與巴哈姆特個人封面。
+
+卡片清單來自 [wikidata-sync](https://nekowiztw.github.io/wikidata-sync/cards/cardData.json)，卡圖來自黑貓維茲 Fandom wiki。
+
+## 開發
+
+需要 Node.js 22.12 以上。`.node-version` 指定 Node 26，用 fnm 的話執行 `fnm use` 即可切換。
+
+```sh
 npm install
+npm run dev      # 開發伺服器
+npm run lint     # ESLint
+npm run build    # 輸出到 dist/
+npm run preview  # 預覽 dist/
 ```
 
-### Compiles and hot-reloads for development
-```
-npm run serve
+## 部署
+
+```sh
+npm run deploy
 ```
 
-### Compiles and minifies for production
-```
-npm run build
-```
-
-### Run your tests
-```
-npm run test
-```
-
-### Lints and fixes files
-```
-npm run lint
-```
-
-### Customize configuration
-See [Configuration Reference](https://cli.vuejs.org/config/).
+建置後把 `dist/` 推到 `gh-pages` 分支。
